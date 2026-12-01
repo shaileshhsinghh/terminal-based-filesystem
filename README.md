@@ -5,3 +5,5 @@ Description : This file manager is made in a way that it is non blocking and exe
 In this project i have used 
 1. Readfile module which helps us take interactive inputs
 2. fs module which helps us create , delete or write to files
+
+This filemanager can read delte and update file interactively on the same terminal and on the same go.
