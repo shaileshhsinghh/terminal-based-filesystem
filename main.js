@@ -27,9 +27,15 @@ async function main() {
 
           const readfile = await rl.question("Enter the filename to read : ");
 
-          const filedata = await fs.readFile(readfile, "utf-8");
+          try {
+            await fs.access(readfile);
+            const filedata = await fs.readFile(readfile, "utf-8");
+            console.log("\n" + filedata);
+          } catch (err) {
+            console.log(err.message);
+          }
 
-          console.log("\n" + filedata);
+          
 
           break;
 
@@ -55,7 +61,11 @@ async function main() {
 
           console.log("\nUpdatefile Operation Starts\n");
 
-          console.log("1. Edit Filename\n" + "2. Edit File Contents\n" + "3. Append File Contents\n");
+          console.log(
+            "1. Edit Filename\n" +
+              "2. Edit File Contents\n" +
+              "3. Append File Contents\n",
+          );
 
           choice = await rl.question("Enter Your choice : ");
 
@@ -65,7 +75,12 @@ async function main() {
               const oldname = await rl.question("Enter old file name : ");
               const updatedname = await rl.question("Enter new file name : ");
 
-              await fs.rename(oldname, updatedname);
+              try {
+                await fs.access(oldname);
+                await fs.rename(oldname, updatedname);
+              } catch (err) {
+                console.log(err.message);
+              }
 
               console.log("File name Updated");
 
@@ -74,29 +89,38 @@ async function main() {
             case 2:
               //file inner contents update
               const updatefile = await rl.question("Enter file name : ");
+              try {
+                await fs.access(updatefile);
+                const updatecontents = await rl.question(
+                  "\nNew contents for file : ",
+                );
 
-              const updatecontents = await rl.question(
-                "\nNew contents for file : ",
-              );
+                await fs.writeFile(updatefile, updatecontents, "utf-8");
 
-              await fs.writeFile(updatefile, updatecontents, "utf-8");
-
-              console.log("\nFile Contents Updated\n");
+                console.log("\nFile Contents Updated\n");
+              } catch (err) {
+                console.log(err.message);
+              }
 
               break;
-            
+
             case 3:
               //append to file
               const appendedfile = await rl.question("Enter file name : ");
 
-              const data = await fs.readFile(appendedfile);
+              try {
+                await fs.access(appendedfile);
+                const data = await fs.readFile(appendedfile);
 
-              const append = await rl.question(data);
+                const append = await rl.question(data);
 
-              await fs.appendFile(appendedfile,append);
+                await fs.appendFile(appendedfile, append);
 
-              console.log("File Appended");
-              
+                console.log("File Appended");
+              } catch (err) {
+               console.log(err.message);
+              }
+
               break;
 
             default:
@@ -111,10 +135,15 @@ async function main() {
           console.log("\nDeletefile Operation Starts\n");
 
           const deletefile = await rl.question("Enter new file name : ");
+          try {
+            await fs.access(deletefile);
 
-          await fs.unlink(deletefile);
+            await fs.unlink(deletefile);
 
-          console.log("\nFile Deleted\n");
+            console.log("\nFile Deleted\n");
+          } catch (err) {
+           console.log(err.message);
+          }
 
           break;
 
@@ -130,7 +159,7 @@ async function main() {
       console.log("\nForced Exited.");
       process.exit(0);
     }
-    throw err;
+    console.log(err.message);
   } finally {
     rl.close();
   }
