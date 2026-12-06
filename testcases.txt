@@ -1,4 +1,0 @@
-check for all errors 
-check for file avaiilabiltiy
-
-read update delete
